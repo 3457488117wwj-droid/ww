@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<title>发癫酱 — 分享一点日常</title>
+<style>
+:root{--paper:#f7f7f5;--ink:#202321;--muted:#858b86;--line:#e7e9e5;--accent:#668b7b;--card:#fff;--soft:#eff3ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;transition:background 2s,color 2s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}header{height:68px;position:sticky;top:0;z-index:10;background:#f7f7f5eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(calc((100vw - 1100px)/2),24px);gap:30px;transition:.8s}
+.brand{font-size:19px;font-weight:800;letter-spacing:-.8px}.brand i{font-style:normal;color:var(--accent)}nav{display:flex;gap:24px;color:#777e78;font-size:12px}header .right{margin-left:auto;display:flex;gap:12px;align-items:center}.pill{border:1px solid var(--line);background:transparent;border-radius:30px;padding:7px 13px;font-size:11px;color:#68716a}
+main{max-width:1060px;margin:auto;padding:0 24px}.hero{min-height:570px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px;padding:70px 0 60px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.1;letter-spacing:-3px;margin:22px 0;font-weight:650}.hero p{max-width:430px;color:#747d76;font-size:14px}.actions{display:flex;gap:12px;margin-top:28px}.primary{background:#273b32;color:white;border:0;border-radius:5px;padding:12px 19px;font-size:12px}.secondary{border:1px solid #dce1dc;background:transparent;padding:12px 19px;border-radius:5px;font-size:12px}.hero-art{height:360px;border-radius:4px;background:linear-gradient(150deg,#dfe8df,#cbd8ce 48%,#e9e6dd);position:relative;overflow:hidden}.sun{position:absolute;width:190px;height:190px;border-radius:50%;background:#f4f0df;right:18%;top:12%;filter:blur(1px)}.horizon{position:absolute;bottom:-10px;left:-5%;width:110%;height:55%;background:linear-gradient(160deg,#a5b6a5,#738b7b);clip-path:polygon(0 48%,23% 22%,42% 45%,65% 10%,100% 38%,100% 100%,0 100%)}.window{position:absolute;inset:12% 13% 10% 13%;border:8px solid #f5f2e9aa;z-index:2;box-shadow:0 12px 45px #364b3d25}.window:before{content:"";position:absolute;left:50%;height:100%;border-left:5px solid #f5f2e9aa}.window:after{content:"";position:absolute;top:48%;width:100%;border-top:5px solid #f5f2e9aa}.art-note{position:absolute;bottom:14px;left:17px;color:#f5f6ef;font-size:9px;letter-spacing:1.5px;z-index:3}
+.section{padding:75px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.section h2{font-size:29px;letter-spacing:-1px;line-height:1.2;margin:8px 0}.section-head p{font-size:12px;color:var(--muted);max-width:300px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{background:var(--card);border:1px solid var(--line);padding:20px;min-height:185px}.tile .symbol{font-size:22px;color:var(--accent)}.tile h3{font-size:14px;margin:15px 0 5px}.tile p{font-size:12px;color:#858d86;margin:0}
+.video-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.video{background:var(--card);border:1px solid var(--line);padding:10px}.cover{height:145px;display:grid;place-items:center;background:linear-gradient(145deg,#d4e0d6,#aebfae);color:#f8faf5;font-size:26px;position:relative;overflow:hidden}.cover:after{content:"";position:absolute;width:1px;height:100%;background:#ffffff55;left:50%}.cover span{z-index:1;border:1px solid #ffffffaa;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;padding-left:2px}.video h3{font-size:12px;margin:11px 0 3px}.video small{font-size:10px;color:var(--muted)}
+.chatbox{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line)}.chat-top{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#d6e7e1,#e7d9eb);display:grid;place-items:center}.online{width:6px;height:6px;background:#79a98a;border-radius:50%;margin-left:auto}.msgs{padding:22px;display:flex;flex-direction:column;gap:12px}.stamp{text-align:center;color:#a4aaa4;font-size:10px;margin:9px}.bubble{max-width:78%;padding:10px 13px;background:var(--soft);font-size:12px;border-radius:2px;white-space:pre-wrap}.bubble.me{align-self:flex-end;background:#e5eee7}.who{font-size:9px;color:#9aa29b;margin-bottom:3px}.subtle{color:var(--muted);font-size:11px}
+.spacer{height:180px;display:grid;place-items:center;color:#a9b0a9;font-size:10px;letter-spacing:3px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1.8s,transform 1.8s}.reveal.visible{opacity:1;transform:none}
+body.uneasy{--paper:#111513;--ink:#d8ded8;--muted:#777f78;--line:#29312b;--card:#171d19;--soft:#202923;--accent:#9b9a82;background:#111513}
+body.uneasy header{background:#111513eF}body.uneasy .hero p,body.uneasy .section-head p,body.uneasy .tile p{color:#879087}body.uneasy .hero-art{filter:brightness(.45) saturate(.5)}body.uneasy .primary{background:#a1a28d;color:#121713}body.uneasy .secondary,body.uneasy .pill{color:#b9c0b9;border-color:#3b463e}body.uneasy .bubble{background:#252d27;color:#c6cec7}body.uneasy .bubble.me{background:#29352d}
+body.final{--paper:#080a09;--ink:#c7cec8;--line:#1d2420;--card:#0d110e;--soft:#151c17;--accent:#9c7777}
+body.final header{background:#080a09ed}body.final .hero-art{filter:brightness(.16) grayscale(.8)}body.final .eyebrow{color:#a87979}body.final .cover{filter:brightness(.24) grayscale(.8)}
+.redacted{color:#a56e6e;letter-spacing:1px}.log{font:11px/2.1 ui-monospace,monospace;color:#8d968e;background:#0a0e0b;padding:20px;border-left:2px solid #8d7777;overflow-wrap:anywhere}.camera{height:230px;background:#090c0a;position:relative;display:grid;place-items:center;color:#707971;font:10px ui-monospace,monospace;overflow:hidden}.camera:before{content:"";position:absolute;inset:10px;border:1px solid #364039}.cam-noise{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff08 4px);pointer-events:none}.cam-status{position:absolute;top:18px;left:20px;color:#a77d7d}.cam-center{text-align:center;z-index:1}.cam-center b{display:block;font-size:30px;font-weight:400;color:#9ba49c}.faq{border-top:1px solid var(--line);padding:17px 0;font-size:12px}.faq strong{display:block;font-size:13px;margin-bottom:5px}.ending{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px}.ending .last{font-size:clamp(19px,3vw,28px);letter-spacing:1px;color:#b17c7c}.ending p{font:10px ui-monospace,monospace;color:#626c64}.footer{padding:30px 0 50px;color:#7a837b;font-size:10px;display:flex;justify-content:space-between;border-top:1px solid var(--line)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#202822;color:#e6ece6;padding:10px 15px;font-size:11px;z-index:20;transition:.4s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){header{padding:0 16px;gap:12px}nav{display:none}.hero{grid-template-columns:1fr;padding:50px 0;gap:25px}.hero-art{height:240px}.grid,.video-list{grid-template-columns:1fr}.tile{min-height:auto}.section{padding:55px 0}.section-head{display:block}.section-head p{margin-top:12px}.bubble{max-width:90%}.footer{display:block}.footer span{display:block;margin-top:8px}}
+</style></head>
+<body>
+<header><a class="brand" href="#top">fadian<span style="color:var(--accent)">.</span><i>酱</i></a><nav><a href="#about">关于我</a><a href="#videos">视频</a><a href="#daily">日常</a><a href="#contact">留言</a></nav><div class="right"><button class="pill" id="sound">♫ 环境音：关闭</button><button class="pill" id="mode">简洁模式</button></div></header>
+<main id="top">
+<section class="hero">
+<div><div class="eyebrow">个人主页　/　创作者空间</div><h1>把普通的日子<br>过得有一点意思。</h1><p>你好呀，我是发癫酱。喜欢拍视频，记录路边的云、凌晨的街灯，还有一些不太重要的小事。很高兴认识你。</p><div class="actions"><a class="primary" href="#videos">看看我的视频　↗</a><a class="secondary" href="#daily">最近在做什么</a></div></div>
+<div class="hero-art"><div class="sun"></div><div class="horizon"></div><div class="window"></div><div class="art-note">A QUIET DAY · 18:42</div></div>
+</section>
+<section class="section" id="about"><div class="section-head"><div><div class="eyebrow">01 / A LITTLE ABOUT ME</div><h2>一些关于我的事。</h2></div><p>不是什么厉害的人，只是想把看到的东西好好保存下来。</p></div><div class="grid">
+<div class="tile"><div class="symbol">☁</div><h3>喜欢观察天空</h3><p>尤其是傍晚，云会变成很柔软的颜色。</p></div>
+<div class="tile"><div class="symbol">♫</div><h3>收集奇怪的声音</h3><p>电车进站、雨落在遮阳棚，还有老式收音机。</p></div>
+<div class="tile"><div class="symbol">⌂</div><h3>夜猫子一只</h3><p>晚上比较容易有灵感。大概是这样。</p></div>
+</div></section>
+<section class="section" id="videos"><div class="section-head"><div><div class="eyebrow">02 / RECENT VIDEOS</div><h2>最近上传的视频。</h2></div><p>每一段都只是生活的一小块。</p></div><div class="video-list">
+<div class="video"><div class="cover">☼<span>▶</span></div><h3>傍晚六点，风把云吹散了</h3><small>播放 18.6万　·　2天前</small></div>
+<div class="video"><div class="cover" style="background:linear-gradient(145deg,#e5ddcd,#aab9ad)">⌁<span>▶</span></div><h3>便利店门口的那只猫</h3><small>播放 9.2万　·　5天前</small></div>
+<div class="video"><div class="cover" style="background:linear-gradient(145deg,#d7dbe2,#b5b5c7)">☾<span>▶</span></div><h3>一些没什么意义的生活碎片</h3><small>播放 6.4万　·　1周前</small></div>
+</div></section>
+<section class="section" id="daily"><div class="section-head"><div><div class="eyebrow">03 / DAILY NOTES</div><h2>最近的聊天记录。</h2></div><p>认识新朋友真的很开心。</p></div>
+<div class="chatbox"><div class="chat-top"><div class="avatar">🎧</div><div>发癫酱 <div class="subtle">刚刚还在线</div></div><span class="online"></span></div><div class="msgs">
+<div class="stamp">星期二　22:14</div><div class="bubble"><div class="who">发癫酱</div>嗨！看到你在我视频下面的评论啦！你也喜欢深夜散步吗？</div>
+<div class="bubble me">喜欢！感觉整个城市都睡着了一样。</div><div class="bubble"><div class="who">发癫酱</div>对对对！有时候会觉得，世界上只剩下自己还醒着。</div><div class="bubble me">哈哈，有点孤独但也挺浪漫的。</div><div class="bubble"><div class="who">发癫酱</div>那以后可以常聊天。我很少遇到能聊这些的人。</div>
+<div class="stamp">星期三　00:06</div><div class="bubble me">你今天又拍视频了吗？</div><div class="bubble"><div class="who">发癫酱</div>拍了呀。拍了窗外的路灯，还有对面楼的一扇窗。</div><div class="bubble me">有人住吗？</div><div class="bubble"><div class="who">发癫酱</div>不知道。那扇窗每天这个时间都会亮着。</div>
+</div></div></section>
+<div class="spacer">↓　还有一些内容　↓</div>
+<div class="reveal" id="part2">
+<section class="section"><div class="section-head"><div><div class="eyebrow">04 / SOMETHING ODD</div><h2>我可能记错了。</h2></div><p>有些小事，回头想想才觉得奇怪。</p></div>
+<div class="chatbox"><div class="chat-top"><div class="avatar">🎧</div>发癫酱 <span class="online"></span></div><div class="msgs">
+<div class="stamp">星期四　01:32</div><div class="bubble"><div class="who">发癫酱</div>你昨天说你喜欢靠窗的位置。</div><div class="bubble me">嗯？我什么时候说的？</div><div class="bubble"><div class="who">发癫酱</div>可能是我记错了。你头像旁边那张照片，看起来像靠窗拍的。</div><div class="bubble me">那是很久以前的图了。</div><div class="bubble"><div class="who">发癫酱</div>是吗。那张照片里的窗帘，今天好像换了。</div><div class="bubble me">？</div><div class="bubble"><div class="who">发癫酱</div>开玩笑的啦。别紧张。</div><div class="stamp">星期四　02:47</div><div class="bubble me">你刚发的视频是什么？</div><div class="bubble"><div class="who">发癫酱</div>《今晚的窗户》。不过你不用看了。</div><div class="bubble me">为什么？</div><div class="bubble"><div class="who">发癫酱</div>我剪错了一点东西。</div></div></div></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow">05 / LIVE PREVIEW</div><h2>新视频的预览。</h2></div><p>上传时好像出了点问题。</p></div><div class="camera"><div class="cam-status">● REC　CAM 04　00:00:13</div><div class="cam-center"><b>信号丢失</b>STREAM BUFFERING…<br><span style="color:#a17b7b">AUDIO CHANNEL ACTIVE</span></div><div class="cam-noise"></div></div><p class="subtle" style="margin-top:10px">《今晚的窗户》　·　视频预览暂时不可用</p></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow">06 / ACCOUNT ACTIVITY</div><h2>一些不太对的更新。</h2></div><p>系统自动同步的创作记录。</p></div><div class="log">
+[02:51:08] video_upload: completed<br>
+[02:51:09] thumbnail: missing<br>
+[02:51:10] description: "窗外有个人。"<br>
+[02:51:11] description: "窗外没有人。"<br>
+[02:51:12] description: "不要看窗户。"<br>
+[02:51:13] author_id: 68420917<br>
+[02:51:13] author_status: <span class="redacted">UNKNOWN</span><br>
+[02:51:14] comment_count: 1<br>
+[02:51:14] comment_author: <span class="redacted">YOU</span><br>
+[02:51:14] comment_content: <span class="redacted">"我看到你了。"</span>
+</div></section></div>
+<div class="spacer reveal" id="sp2">↓　再往下　↓</div>
+<div class="reveal" id="part3">
+<section class="section"><div class="section-head"><div><div class="eyebrow">07 / PRIVATE MESSAGE</div><h2>他又发来消息了。</h2></div><p>星期五　23:58　·　消息已同步</p></div>
+<div class="chatbox"><div class="chat-top"><div class="avatar">🎧</div>发癫酱 <span class="redacted" style="margin-left:auto">在线状态异常</span></div><div class="msgs">
+<div class="bubble me">你刚发的那个视频是黑屏吗？</div><div class="bubble"><div class="who">发癫酱</div>不是黑屏。是我把画面调暗了。</div><div class="bubble me">我好像听见有人在敲东西。</div><div class="bubble"><div class="who">发癫酱</div>那不是视频里的声音。</div><div class="bubble me">那是什么？</div><div class="bubble"><div class="who">发癫酱</div>你先别退出聊天。</div><div class="bubble me">你到底在拍什么？</div><div class="bubble"><div class="who">发癫酱</div>我想确认一件事。你现在还看得见我的主页吗？</div><div class="bubble me">看得见啊。</div><div class="bubble"><div class="who">发癫酱</div>奇怪。那说明它还没同步过去。</div></div></div></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow">08 / OLD ARCHIVE</div><h2>账号的早期投稿。</h2></div><p>有一条视频的发布时间很奇怪。</p></div><div class="tile"><div class="subtle">视频档案　·　2019/04/17　03:14</div><h3>《给下一位看到这里的人》</h3><p>播放量：1　评论：已关闭</p><p class="redacted" style="margin-top:15px">视频已被作者删除。缓存仍然存在。</p></div></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow">09 / CHAT HISTORY</div><h2>我们是不是弄反了？</h2></div><p>星期六　00:00</p></div><div class="chatbox"><div class="msgs">
+<div class="bubble"><div class="who">发癫酱</div>我刚才重新看了一遍我们的聊天记录。</div><div class="bubble me">怎么了？</div><div class="bubble"><div class="who">发癫酱</div>最开始，是你先给我发的消息。</div><div class="bubble me">不是你先私信我的吗？</div><div class="bubble"><div class="who">发癫酱</div>……</div><div class="bubble"><div class="who">发癫酱</div>你也这么觉得啊。</div><div class="bubble me">什么意思？</div><div class="bubble"><div class="who">发癫酱</div>我只是突然想起来，那个账号以前不是我的。</div><div class="bubble me">那是谁的？</div><div class="bubble"><div class="who">发癫酱</div>不知道。它一直在更新视频。一直在等人回复。</div><div class="bubble"><div class="who">发癫酱</div>等到你回复了，它才开始像我。</div><div class="bubble me">你在开玩笑吧？</div><div class="bubble"><div class="who">发癫酱</div>我也希望是。</div></div></div></section>
+<section class="section" id="contact"><div class="section-head"><div><div class="eyebrow">10 / CONTACT</div><h2>常见问题。</h2></div><p>如果还有什么想问的……</p></div>
+<div class="faq"><strong>发癫酱真的住在视频里拍摄的地方吗？</strong><span class="subtle">我不记得自己有搬过家。</span></div>
+<div class="faq"><strong>为什么最近没有更新？</strong><span class="subtle">我在等一个人。他应该快看完了。</span></div>
+<div class="faq"><strong>可以删除聊天记录吗？</strong><span class="subtle">你可以试试。不过那不是你这边的记录。</span></div>
+<div class="faq"><strong>为什么视频里总有第二个人？</strong><span class="subtle">因为拍摄的时候，房间里一直只有我一个人。</span></div>
+</section>
+<section class="ending"><div class="eyebrow">CONNECTION ESTABLISHED</div><div class="last" id="lastline">谢谢你看到这里。</div><p id="endmeta">发癫酱　·　最后在线：刚刚</p><p class="subtle" id="endhint">页面内容已加载完毕。</p></section>
+</div>
+<footer class="footer"><span>© 2026 发癫酱的个人主页</span><span id="foot">做一个记录生活的人。</span></footer>
+</main><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), body=document.body;
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');if(e.target.id==='part2'){setTimeout(()=>body.classList.add('uneasy'),1200)}if(e.target.id==='part3'){setTimeout(()=>body.classList.add('final'),1600);setTimeout(()=>$('#lastline').textContent='你终于看到这里了。',3600);setTimeout(()=>$('#endmeta').textContent='发癫酱　·　正在输入…',6500);setTimeout(()=>$('#endhint').textContent='我没有打开你的摄像头。这个页面也无法知道你在哪里。',8500);setTimeout(()=>$('#foot').textContent='你可以关掉页面。故事不会跟着你离开。',10000)}}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+$('#mode').addEventListener('click',()=>{body.classList.toggle('uneasy');$('#mode').textContent=body.classList.contains('uneasy')?'恢复简洁模式':'简洁模式';toast('显示模式已切换。')});
+function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2200)}
+let audio=null,osc=null,gain=null;
+$('#sound').addEventListener('click',()=>{try{if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();osc=audio.createOscillator();gain=audio.createGain();osc.type='sine';osc.frequency.value=48;gain.gain.value=0;osc.connect(gain);gain.connect(audio.destination);osc.start()}if(audio.state==='suspended')audio.resume();const on=$('#sound').dataset.on!=='1';$('#sound').dataset.on=on?'1':'0';gain.gain.setTargetAtTime(on?.018:0,audio.currentTime,.8);$('#sound').textContent=on?'♫ 环境音：开启':'♫ 环境音：关闭';}catch(e){toast('当前浏览器不支持环境音。')}});
+document.querySelectorAll('.video').forEach((v,i)=>v.addEventListener('click',()=>{if(i===0)toast('视频加载中……');else if(i===1)toast('作者暂时关闭了评论区。');else toast('这个视频暂时无法播放。')}));
+</script></body></html>
